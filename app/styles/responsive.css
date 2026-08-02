@@ -1,0 +1,207 @@
+/* ==========================================================
+   RESPONSIVE.CSS — mobile breakpoints for every page
+   Loads LAST so it can override earlier page styles.
+   ========================================================== */
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 28px 32px;
+  }
+  .hero-stats {
+    display: none;
+  }
+  .hero-text h1 {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  /* The inline desktop search bar is replaced by .mobile-search-bar
+     below — trying to fit both the logo, a flexible search input,
+     language toggle, notifications, cart, and avatar into a ~380px
+     bar is what was squeezing the search box down to nothing. */
+  .search-wrap {
+    display: none;
+  }
+  .topbar-actions .btn-outline,
+  .topbar-actions .btn-primary,
+  .topbar-actions .lang-toggle,
+  .topbar-actions .avatar-btn {
+    display: none;
+  }
+  .hamburger {
+    display: flex;
+  }
+  .mobile-search-shortcut {
+    display: flex;
+  }
+  /* On desktop these panels anchor to the right edge of their own
+     button, which is fine when that button sits near the screen's
+     right edge. On mobile the notif bell sits much further left, so
+     a 340-360px-wide panel anchored to *its* right edge bled off the
+     left side of the viewport. Pin both to the viewport instead. */
+  .notif-panel,
+  .cart-panel {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+  .mobile-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: sticky;
+    top: 64px;
+    z-index: 99;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .mobile-search-bar i {
+    color: var(--muted);
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+  .mobile-search-bar input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 10px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    color: var(--ink);
+    outline: none;
+  }
+  .mobile-search-bar input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(200, 80, 26, 0.1);
+  }
+  .content {
+    padding: 20px 16px 80px;
+  }
+  .hero {
+    padding: 24px 24px;
+    border-radius: var(--radius);
+  }
+  .hero-text h1 {
+    font-size: 24px;
+  }
+  .hero-text p {
+    font-size: 14px;
+  }
+  .hero-stats {
+    display: none;
+  }
+  .book-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .detail-layout {
+    flex-direction: column;
+  }
+  .detail-cover-wrap {
+    width: 140px;
+    height: 190px;
+  }
+  .bottom-nav {
+    display: block;
+  }
+  .msg-list {
+    width: 100%;
+  }
+  .msg-layout .chat-area {
+    display: none;
+  }
+  .dash-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .listings-table .hide-mobile {
+    display: none;
+  }
+  .listings-table {
+    min-width: 560px;
+  }
+
+  /* ── Admin panel ── */
+  .admin-topbar {
+    padding: 12px 14px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .admin-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+  .admin-main {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 10px 12px;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .admin-nav-link {
+    white-space: nowrap;
+    flex-shrink: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  .admin-content {
+    padding: 18px 16px 50px;
+  }
+  .admin-card-hdr {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .admin-card-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-word {
+    display: none;
+  }
+  .book-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .hero {
+    padding: 20px 18px;
+  }
+  .hero-btns {
+    flex-direction: column;
+  }
+  .hero-btns .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .cat-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .modal {
+    padding: 20px;
+  }
+  .field-row {
+    flex-direction: column;
+  }
+}
+

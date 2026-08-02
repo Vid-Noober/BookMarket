@@ -1,0 +1,16 @@
+/* Load order mirrors the original <link> order in bookmarket.html —
+   base.css defines the shared variables/reset everything else uses,
+   responsive.css loads last so it can override page styles above. */
+@import "./base.css";
+@import "./header.css";
+@import "./browse.css";
+@import "./detail.css";
+@import "./dashboard.css";
+@import "./wishlist.css";
+@import "./profile.css";
+@import "./messages.css";
+@import "./modal.css";
+@import "./auth.css";
+@import "./admin.css";
+@import "./reviews.css";
+@import "./responsive.css";

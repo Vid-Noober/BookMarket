@@ -1,0 +1,154 @@
+/* ==========================================================
+   ADMIN.CSS — the /admin panel shell + shared admin widgets
+   (status badges, card list, announcement banner).
+   ========================================================== */
+
+.admin-shell {
+  min-height: 100vh;
+  background: var(--cream);
+}
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 28px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--border);
+}
+.admin-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--purple);
+  background: var(--purple-light);
+  padding: 5px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.admin-main {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.admin-sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  padding: 24px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.admin-nav-link i {
+  width: 16px;
+  text-align: center;
+  color: var(--muted);
+}
+.admin-nav-link:hover {
+  background: var(--paper);
+}
+.admin-nav-link.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 500;
+}
+.admin-nav-link.active i {
+  color: var(--accent);
+}
+.admin-content {
+  flex: 1;
+  padding: 28px 24px 60px;
+  min-width: 0;
+}
+
+/* ── shared admin cards (reports, disputes, announcements) ── */
+.admin-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.admin-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+.admin-card-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.admin-card-title {
+  font-weight: 500;
+  font-size: 15px;
+}
+.admin-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.admin-card-title a:hover {
+  color: var(--accent);
+}
+.admin-card-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.admin-card-body {
+  font-size: 14px;
+  color: var(--ink);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.admin-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.admin-card-actions .btn {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.badge-status-open {
+  background: var(--gold-light);
+  color: #633806;
+}
+.badge-status-resolved {
+  background: var(--green-light);
+  color: var(--green);
+}
+.badge-status-dismissed {
+  background: var(--cream);
+  color: var(--muted);
+}
+
+/* ── announcement banner (shown to every signed-in user) ── */
+.announcement-stack {
+  display: flex;
+  flex-direction: column;
+}
+.announcement-bar {
+  background: var(--purple);
+  color: #fff;
+  font-size: 13px;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.announcement-bar i {
+  color: var(--gold-light);
+}

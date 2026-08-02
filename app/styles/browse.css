@@ -1,0 +1,379 @@
+/* ==========================================================
+   BROWSE.CSS — sidebar, hero banner, filters, category cards,
+   and the book grid (uses real <img> covers, not emoji)
+   Matching HTML: #page-browse in bookmarket.html
+   ========================================================== */
+
+/* ── MAIN LAYOUT ── */
+.main {
+  display: flex;
+  flex: 1;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 24px 16px;
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 64px;
+  height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+.sidebar-section {
+  margin-bottom: 28px;
+}
+.sidebar-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 10px;
+  margin-bottom: 6px;
+}
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+.sidebar-link:hover {
+  background: var(--cream);
+}
+.sidebar-link.active {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 500;
+}
+.sidebar-link i {
+  width: 18px;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+}
+.sidebar-link.active i,
+.sidebar-link:hover i {
+  color: inherit;
+}
+.sidebar-count {
+  margin-left: auto;
+  font-size: 11px;
+  background: var(--cream);
+  color: var(--muted);
+  padding: 1px 7px;
+  border-radius: 20px;
+}
+.sidebar-link.active .sidebar-count {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ── CONTENT ── */
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 28px 32px;
+}
+
+/* ── HERO / BANNER ── */
+.hero {
+  background: var(--ink);
+  border-radius: var(--radius-lg);
+  padding: 40px 48px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 80, 26, 0.3) 0%, transparent 70%);
+}
+.hero-text h1 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.hero-text h1 em {
+  color: #e8a87c;
+  font-style: italic;
+}
+.hero-text p {
+  color: #b8a898;
+  font-size: 15px;
+  margin-bottom: 20px;
+  max-width: 380px;
+}
+.hero-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hero-btns .btn-primary {
+  background: var(--accent);
+}
+.hero-btns .btn-ghost {
+  color: #b8a898;
+}
+.hero-btns .btn-ghost:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.hero-stats {
+  display: flex;
+  gap: 28px;
+  flex-shrink: 0;
+}
+.hero-stat {
+  text-align: center;
+}
+.hero-stat strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+}
+.hero-stat span {
+  font-size: 12px;
+  color: #b8a898;
+}
+
+/* ── FILTERS ROW ── */
+.filters-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.filters-row h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  margin-right: 8px;
+}
+.chip {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.chip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.sort-select {
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink);
+  cursor: pointer;
+  outline: none;
+}
+
+/* ── SECTION HEADER ── */
+.section-hdr {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+.section-hdr h2 {
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+.see-all {
+  font-size: 13px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.see-all:hover {
+  text-decoration: underline;
+}
+
+/* ── CATEGORY CARDS (kept as-is — emoji icons, unchanged) ── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.cat-card {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+.cat-card:hover {
+  background: var(--accent-light);
+  border-color: var(--accent);
+}
+.cat-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.cat-name {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.cat-count {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── BOOK GRID (uses real <img> covers) ── */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+.book-card:active {
+  transform: translateY(-2px) scale(0.99);
+}
+
+/* .book-cover is the box; .book-cover img is your real cover photo */
+.book-cover {
+  height: 140px;
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+}
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wish-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(250, 248, 243, 0.85);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--muted);
+  transition: all 0.15s;
+  backdrop-filter: blur(4px);
+}
+.wish-btn:hover,
+.wish-btn.saved {
+  color: #c94f7b;
+}
+.wish-btn.saved {
+  background: #fbeaf0;
+}
+
+.book-body {
+  padding: 14px;
+}
+.book-title {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-author {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.cond {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.cond-new {
+  background: var(--green-light);
+  color: var(--green);
+}
+.cond-good {
+  background: #e6f1fb;
+  color: #0c447c;
+}
+.cond-fair {
+  background: var(--gold-light);
+  color: #633806;
+}
+.cond-worn {
+  background: #fcebeb;
+  color: #791f1f;
+}

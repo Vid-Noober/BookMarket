@@ -1,0 +1,208 @@
+/* ==========================================================
+   MODAL.CSS — list-a-book / make-an-offer / checkout modals
+   Matching HTML: the 3 .modal-overlay blocks in bookmarket.html
+   ========================================================== */
+
+/* ── MODAL OVERLAY ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 18, 8, 0.45);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+}
+.modal-overlay.open .modal {
+  transform: none;
+  opacity: 1;
+}
+.modal-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.modal-hdr h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--cream);
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+.modal-close:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.field {
+  margin-bottom: 16px;
+}
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--cream);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200, 80, 26, 0.1);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+.field-row {
+  display: flex;
+  gap: 12px;
+}
+.field-row .field {
+  flex: 1;
+}
+
+.cond-select {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cond-opt {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.cond-opt:hover {
+  border-color: var(--accent);
+}
+.cond-opt.selected {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Cover photo upload (List a book modal) ── */
+.cover-upload {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cover-preview {
+  width: 100%;
+  height: 160px;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--cream);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+}
+.cover-preview:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+}
+.cover-preview i {
+  font-size: 22px;
+  color: var(--muted);
+}
+.cover-preview.has-image {
+  border-style: solid;
+  border-color: var(--border);
+  padding: 0;
+}
+.cover-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.cover-upload-btn {
+  align-self: flex-start;
+  font-size: 13px;
+  padding: 8px 16px;
+}
+
+/* Small book preview shown inside offer/checkout modals — real <img> */
+.modal-book-preview {
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.modal-book-preview img {
+  width: 44px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.modal-book-preview-title {
+  font-weight: 500;
+}
+.modal-book-preview-sub {
+  font-size: 13px;
+  color: var(--muted);
+}

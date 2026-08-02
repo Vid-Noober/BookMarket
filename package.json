@@ -1,0 +1,25 @@
+{
+  "name": "secondpage-bookmarket",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "make-admin": "node scripts/make-admin.js"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.11.7",
+    "@clerk/nextjs": "^6.39.6",
+    "dotenv": "^17.4.2",
+    "next": "14.2.35",
+    "next-intl": "^4.13.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "chromium-bidi": "^17.0.2",
+    "playwright-core": "^1.61.1"
+  }
+}

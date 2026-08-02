@@ -1,0 +1,167 @@
+/* ==========================================================
+   DASHBOARD.CSS — seller dashboard (stats + listings table)
+   Matching HTML: #page-dashboard in bookmarket.html
+   .tbl-thumb now holds a real <img> instead of an emoji.
+   ========================================================== */
+
+.dash-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.metric-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: box-shadow 0.2s;
+}
+.metric-card:hover {
+  box-shadow: var(--shadow);
+}
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.metric-icon.orange {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.metric-icon.purple {
+  background: var(--purple-light);
+  color: var(--purple);
+}
+.metric-icon.gold {
+  background: var(--gold-light);
+  color: var(--gold);
+}
+.metric-icon.green {
+  background: var(--green-light);
+  color: var(--green);
+}
+.metric-label2 {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.metric-val {
+  font-size: 26px;
+  font-weight: 700;
+}
+.metric-sub {
+  font-size: 12px;
+  color: var(--green);
+  margin-top: 4px;
+}
+
+.listings-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+.listings-table th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.listings-table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.listings-table tr:last-child td {
+  border-bottom: none;
+}
+.listings-table tr:hover td {
+  background: var(--cream);
+}
+.hide-mobile {
+  display: table-cell;
+}
+
+.tbl-book {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.tbl-thumb {
+  width: 40px;
+  height: 54px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--cream);
+}
+.tbl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tbl-title {
+  font-weight: 500;
+}
+.tbl-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tbl-actions {
+  display: flex;
+  gap: 6px;
+}
+.tbl-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--paper);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.tbl-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+/* ── BADGES (shared component — also duplicated in profile.css) ── */
+.badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.badge-live {
+  background: var(--green-light);
+  color: var(--green);
+}
+.badge-sold {
+  background: #e6f1fb;
+  color: #0c447c;
+}
+.badge-offer {
+  background: var(--gold-light);
+  color: #633806;
+}
+.badge-draft {
+  background: var(--cream);
+  color: var(--muted);
+}

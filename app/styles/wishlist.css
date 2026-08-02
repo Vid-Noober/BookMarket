@@ -1,0 +1,118 @@
+/* ==========================================================
+   WISHLIST.CSS — saved books page
+   Matching HTML: #page-wishlist in bookmarket.html
+   Self-contained copy of the book-grid/book-card styles
+   (also defined in browse.css) so this file works on its own.
+   ========================================================== */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.book-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.book-cover {
+  height: 140px;
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+}
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.wish-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(250, 248, 243, 0.85);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--muted);
+  transition: all 0.15s;
+  backdrop-filter: blur(4px);
+}
+.wish-btn:hover,
+.wish-btn.saved {
+  color: #c94f7b;
+}
+.wish-btn.saved {
+  background: #fbeaf0;
+}
+
+.book-body {
+  padding: 14px;
+}
+.book-title {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-author {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.book-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.cond {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.cond-new {
+  background: var(--green-light);
+  color: var(--green);
+}
+.cond-good {
+  background: #e6f1fb;
+  color: #0c447c;
+}
+.cond-fair {
+  background: var(--gold-light);
+  color: #633806;
+}
+.cond-worn {
+  background: #fcebeb;
+  color: #791f1f;
+}

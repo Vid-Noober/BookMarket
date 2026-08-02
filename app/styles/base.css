@@ -1,0 +1,143 @@
+/* ==========================================================
+   BASE.CSS — build this FIRST, before any other file.
+   Everything else in this project uses the variables below
+   (var(--ink), var(--accent), etc), so nothing will look
+   right until this file exists.
+   ========================================================== */
+
+:root {
+  --ink: #1a1208;
+  --paper: #faf8f3;
+  --cream: #f3efe4;
+  --warm: #e8e0ce;
+  --accent: #c8501a;
+  --accent-light: #f4ede8;
+  --accent-dark: #9e3a10;
+  --purple: #4a3f6b;
+  --purple-light: #edeaf5;
+  --gold: #c9952a;
+  --gold-light: #fdf5e4;
+  --green: #2d6a4f;
+  --green-light: #e8f5ee;
+  --muted: #7a6f5e;
+  --border: #ddd6c4;
+  --shadow: 0 2px 12px rgba(26, 18, 8, 0.08);
+  --shadow-lg: 0 8px 32px rgba(26, 18, 8, 0.14);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --font-display: "Playfair Display", "Noto Sans Khmer", Georgia, serif;
+  --font-body: "DM Sans", "Noto Sans Khmer", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Smooth, consistent click feedback on every interactive element ──
+   Anything clickable eases in on hover and gives a quick press-down
+   on click, instead of just snapping. Elements that already define
+   their own `transition` keep theirs (this only fills the gap). */
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"] {
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+button:not(:disabled),
+[role="button"],
+.book-card,
+.conv-item,
+.notif-item,
+.cond-opt,
+.cover-preview {
+  cursor: pointer;
+}
+button:not(:disabled):active,
+[role="button"]:active,
+.btn:active,
+.cond-opt:active {
+  transform: scale(0.96);
+}
+a:active {
+  opacity: 0.8;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--warm);
+  border-radius: 4px;
+}
+
+/* ── App shell layout ── */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ── Page show/hide (used by the JS that switches pages) ── */
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+  animation: fadeUp 0.3s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Toast notification ── */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 22px;
+  border-radius: 40px;
+  font-size: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+  z-index: 500;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,88 @@
+/* ==========================================================
+   REVIEWS.CSS — Ratings & Reviews: the star-rating input used in
+   ReviewModal, the review cards on the /reviews page, and the
+   small rate/report action row inside the Cart panel.
+   ========================================================== */
+
+.star-picker {
+  display: flex;
+  gap: 6px;
+  font-size: 26px;
+}
+.star-picker i {
+  color: var(--border);
+  cursor: pointer;
+  transition: color 0.15s, transform 0.1s;
+}
+.star-picker i.filled {
+  color: var(--gold);
+}
+.star-picker i:hover {
+  transform: scale(1.1);
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.review-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+.review-card-hdr {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.review-card-buyer {
+  font-weight: 500;
+  font-size: 14px;
+}
+.review-card-book {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.review-stars {
+  font-size: 13px;
+  color: var(--border);
+  white-space: nowrap;
+}
+.review-stars i.filled {
+  color: var(--gold);
+}
+.review-card-text {
+  font-size: 14px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.review-card-time {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* ── rate / report row inside a Cart panel item ── */
+.cart-item-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+.cart-item-actions button {
+  background: none;
+  border: none;
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.cart-item-actions button:hover {
+  color: var(--accent);
+}
