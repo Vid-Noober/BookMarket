@@ -3,6 +3,13 @@
    Loads LAST so it can override earlier page styles.
    ========================================================== */
 
+/* Hidden on desktop — the messages page's mobile back button. Both
+   panels always show side-by-side on desktop, so there's nothing to
+   "go back" from there. The mobile media query below turns this on. */
+.chat-back-btn {
+  display: none;
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
   .hero {
@@ -120,12 +127,32 @@
   .bottom-nav {
     display: block;
   }
-  .msg-list {
-    width: 100%;
+
+  /* ── Messages page — mobile list/chat toggle ──
+     .msg-shell gets a "view-list" or "view-chat" class from
+     app/(shell)/messages/page.js's mobileView state. Only one panel
+     shows at a time on mobile; .chat-back-btn (defined at the top of
+     this file, hidden by default) switches back to the list. */
+  .chat-back-btn {
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: var(--ink);
+    margin-right: 8px;
+    cursor: pointer;
   }
-  .msg-layout .chat-area {
+  .msg-shell.view-list .chat-area {
     display: none;
   }
+  .msg-shell.view-chat .msg-list {
+    display: none;
+  }
+  .msg-shell .chat-area {
+    width: 100%;
+  }
+
   .dash-metrics {
     grid-template-columns: 1fr 1fr;
   }
@@ -204,4 +231,3 @@
     flex-direction: column;
   }
 }
-

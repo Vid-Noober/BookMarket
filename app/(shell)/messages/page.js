@@ -16,6 +16,7 @@ export default function MessagesPage() {
   const openParam = searchParams.get('open');
   const [activeId, setActiveId] = useState(openParam || conversations[0]?.id);
   const [input, setInput] = useState('');
+  const [mobileView, setMobileView] = useState('list'); // 'list' | 'chat' — mobile-only, see responsive.css
   const msgsRef = useRef(null);
 
   // If arriving from a "Message seller" link (?open=sellerId), jump
@@ -24,6 +25,7 @@ export default function MessagesPage() {
     if (openParam && conversations.some(c => c.id === openParam)) {
       setActiveId(openParam);
       openConversation(openParam);
+      setMobileView('chat');
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [openParam, conversations.length]);
@@ -37,6 +39,7 @@ export default function MessagesPage() {
   function openConv(id) {
     setActiveId(id);
     openConversation(id);
+    setMobileView('chat');
   }
 
   function handleSend() {
@@ -52,7 +55,7 @@ export default function MessagesPage() {
       <div style={{ marginBottom: 20 }}>
         <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 26 }}>{t('messages')}</h1>
       </div>
-      <div style={{ background: 'var(--paper)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', display: 'flex', height: 520 }}>
+      <div className={`msg-shell view-${mobileView}`} style={{ background: 'var(--paper)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', display: 'flex', height: 520 }}>
         <div className="msg-list">
           <div className="msg-list-hdr">{t('conversations')}</div>
           <div>
@@ -71,6 +74,9 @@ export default function MessagesPage() {
         <div className="chat-area">
           {active && (
             <div className="chat-hdr">
+              <button className="chat-back-btn" onClick={() => setMobileView('list')} aria-label="Back to conversations">
+                <i className="fas fa-arrow-left"></i>
+              </button>
               <div className="conv-av" style={active.avStyle}>{active.initials}</div>
               <div><div className="conv-name">{active.name}</div><div style={{ fontSize: 12, color: 'var(--muted)' }}>{active.book}</div></div>
             </div>
