@@ -1,8 +1,7 @@
 'use client';
 /* Admin panel shell — guarded so only session.role === 'admin' can
    get in. Everything under /admin (Users, Listings, Categories,
-   Announcements, Audit Logs, and the overview dashboard) renders
-   inside this. */
+   Audit Logs, and the overview dashboard) renders inside this. */
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
@@ -12,8 +11,6 @@ const NAV = [
   { href: '/admin', icon: 'fa-gauge', labelKey: 'admin_dashboard_nav', exact: true },
   { href: '/admin/users', icon: 'fa-users', labelKey: 'admin_users' },
   { href: '/admin/listings', icon: 'fa-book', labelKey: 'admin_listings' },
-  { href: '/admin/categories', icon: 'fa-tags', labelKey: 'admin_categories' },
-  { href: '/admin/announcements', icon: 'fa-bullhorn', labelKey: 'admin_announcements' },
   { href: '/admin/audit-logs', icon: 'fa-clipboard-list', labelKey: 'admin_audit_logs' },
 ];
 
