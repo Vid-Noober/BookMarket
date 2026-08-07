@@ -57,7 +57,7 @@ export default function ListModal() {
     const file = e.target.files && e.target.files[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
-      toast('⚠️ Please choose an image file');
+      toast(' Please choose an image file');
       e.target.value = '';
       return;
     }
@@ -72,7 +72,7 @@ export default function ListModal() {
     const price = parseFloat(form.price);
 
     if (!title || !author || isNaN(price)) {
-      toast('⚠️ Please fill in at least title, author, and price');
+      toast(' Please fill in at least title, author, and price');
       return;
     }
 
@@ -89,16 +89,16 @@ export default function ListModal() {
 
     if (editingBook) {
       const ok = await updateBook(editingBook.id, cover && cover !== editingBook.cover ? { ...fields, cover } : fields);
-      if (ok === false) { toast('❌ Failed to update listing — check the console for details'); return; }
-      toast('✅ Listing updated!');
+      if (ok === false) { toast(' Failed to update listing — check the console for details'); return; }
+      toast(' Listing updated!');
     } else {
       if (!cover) {
-        toast('⚠️ Please add a cover photo');
+        toast(' Please add a cover photo');
         return;
       }
       const ok = await addBook({ ...fields, cover });
-      if (ok === false) { toast('❌ Failed to publish — check the console for details'); return; }
-      toast('📚 Listing published!');
+      if (ok === false) { toast(' Failed to publish — check the console for details'); return; }
+      toast(' Listing published!');
     }
     closeListModal();
   }

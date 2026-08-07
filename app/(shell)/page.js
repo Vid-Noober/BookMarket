@@ -10,14 +10,14 @@ import { useLanguage } from '../../lib/LanguageContext';
 import BookGrid from '../../components/BookGrid';
 
 const CATEGORY_CARDS = [
-  { cat: 'Academic — Science & Engineering', icon: '🔬', labelKey: 'sci_eng', count: 284 },
-  { cat: 'Academic — Humanities & Social Sciences', icon: '📜', labelKey: 'humanities', count: 156 },
-  { cat: 'Academic — Business & Law', icon: '💼', labelKey: 'business_law', count: 210 },
-  { cat: 'Academic — Health & Medicine', icon: '🏥', labelKey: 'health_med', count: 143 },
-  { cat: 'Fiction — General', icon: '📖', labelKey: 'fiction', count: 320 },
-  { cat: 'Non-Fiction — General', icon: '🌍', labelKey: 'non_fiction', count: 198 },
-  { cat: 'Comics & Graphic Novels', icon: '🦸', labelKey: 'comics_gn', count: 89 },
-  { cat: 'Children & Young Adult', icon: '🧒', labelKey: 'children_ya', count: 112 },
+  { cat: 'Academic — Science & Engineering', icon: 'fa-flask', labelKey: 'sci_eng', count: 284 },
+  { cat: 'Academic — Humanities & Social Sciences', icon: 'fa-landmark', labelKey: 'humanities', count: 156 },
+  { cat: 'Academic — Business & Law', icon: 'fa-briefcase', labelKey: 'business_law', count: 210 },
+  { cat: 'Academic — Health & Medicine', icon: 'fa-heartbeat', labelKey: 'health_med', count: 143 },
+  { cat: 'Fiction — General', icon: 'fa-book', labelKey: 'fiction', count: 320 },
+  { cat: 'Non-Fiction — General', icon: 'fa-globe', labelKey: 'non_fiction', count: 198 },
+  { cat: 'Comics & Graphic Novels', icon: 'fa-mask', labelKey: 'comics_gn', count: 89 },
+  { cat: 'Children & Young Adult', icon: 'fa-child', labelKey: 'children_ya', count: 112 },
 ];
 
 const CHIPS = [
@@ -98,7 +98,7 @@ export default function BrowsePage() {
       <div className="cat-grid">
         {CATEGORY_CARDS.map(c => (
           <div key={c.cat} className="cat-card" onClick={() => setCategoryFilter(c.cat)}>
-            <div className="cat-icon">{c.icon}</div>
+            <div className="cat-icon"><i className={`fas ${c.icon}`}></i></div>
             <div className="cat-name">{t(c.labelKey)}</div>
             <div className="cat-count">{c.count} {t('books_word')}</div>
           </div>

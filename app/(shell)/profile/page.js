@@ -37,15 +37,13 @@ export default function ProfilePage() {
             <div className="profile-name">{session?.name || 'Anika Kaur'}</div>
             {session?.email && <div className="profile-email">{session.email}</div>}
             {memberSince && <div className="profile-since">{t('member_since')} {memberSince}</div>}
-            <div className="profile-badges">
+          <div className="profile-badges">
               <span className="badge badge-live"><i className="fas fa-star" style={{ color: 'var(--gold)' }}></i> 4.9 {t('rating_word')}</span>
               <span className="badge badge-sold">12 {t('sales_word')}</span>
               <span className="badge" style={{ background: 'var(--purple-light)', color: 'var(--purple)' }}>{t('trusted_seller')}</span>
             </div>
           </div>
-          <button className="btn btn-outline profile-edit-btn" onClick={() => toast('✏️ Profile editing coming soon')}><i className="fas fa-edit"></i> {t('edit_word')}</button>
         </div>
-
         <div className="profile-connected">
           <div className="profile-connected-label">{t('connected_accounts')}</div>
           {accounts.length === 0 ? (
@@ -75,8 +73,6 @@ export default function ProfilePage() {
         <div className="profile-links">
           <div className="sidebar-link profile-link-row" onClick={() => router.push('/dashboard')}><i className="fas fa-chart-bar"></i> {t('my_listings_dashboard')}</div>
           <div className="sidebar-link profile-link-row" onClick={() => router.push('/wishlist')}><i className="fas fa-heart"></i> {t('wishlist')}</div>
-          <div className="sidebar-link profile-link-row" onClick={() => toast('🔒 Account security settings coming soon')}><i className="fas fa-shield-alt"></i> {t('account_security')}</div>
-          <div className="sidebar-link profile-link-row" onClick={() => toast('🔔 Notification settings coming soon')}><i className="fas fa-bell"></i> {t('notification_settings')}</div>
           <div className="sidebar-link profile-link-row profile-link-danger" onClick={logout}><i className="fas fa-sign-out-alt"></i> {t('log_out')}</div>
         </div>
       </div>
