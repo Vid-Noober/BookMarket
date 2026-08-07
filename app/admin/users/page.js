@@ -14,12 +14,12 @@ export default function AdminUsersPage() {
   function handleBan(u) {
     banUser(u.id);
     logAction(session.name, `Suspended user ${u.email}`);
-    toast(`🚫 ${u.name} suspended`);
+    toast(` ${u.name} suspended`);
   }
   function handleUnban(u) {
     unbanUser(u.id);
     logAction(session.name, `Reinstated user ${u.email}`);
-    toast(`✅ ${u.name} reinstated`);
+    toast(` ${u.name} reinstated`);
   }
   function handleRole(u, role) {
     setUserRole(u.id, role);
